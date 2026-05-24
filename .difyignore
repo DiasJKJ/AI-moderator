@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.difypkg
+.DS_Store
+.git/
+.gitignore
+.claude/
+.idea/
+.vscode/

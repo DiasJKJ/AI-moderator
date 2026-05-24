@@ -1,0 +1,88 @@
+identity:
+  name: blacklist_whitelist
+  author: team
+  label:
+    en_US: Blacklist / Whitelist Filter
+    ru_RU: Фильтр черных/белых списков
+    zh_Hans: Blacklist / Whitelist Filter
+description:
+  human:
+    en_US: Checks text against configurable blacklist and whitelist word lists. Supports exact and fuzzy matching.
+    ru_RU: Проверяет текст по настраиваемым черным и белым спискам. Поддерживает точное и нечеткое совпадение.
+    zh_Hans: Checks text against configurable blacklist and whitelist. Supports exact and fuzzy matching.
+  llm: Match the text against blacklist and whitelist. If any blacklist word matches, the text is flagged. Whitelist matches override blacklist hits when configured.
+parameters:
+  - name: text
+    type: string
+    required: true
+    label:
+      en_US: Text
+      ru_RU: Текст
+      zh_Hans: Text
+    human_description:
+      en_US: The text to inspect.
+      ru_RU: Проверяемый текст.
+      zh_Hans: The text to inspect.
+    llm_description: Raw text to check against the word lists.
+    form: llm
+  - name: blacklist
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Blacklist (comma separated)
+      ru_RU: Черный список (через запятую)
+      zh_Hans: Blacklist (comma separated)
+    human_description:
+      en_US: Comma-separated list of forbidden words / phrases.
+      ru_RU: Список запрещенных слов или фраз через запятую.
+      zh_Hans: Comma-separated list of forbidden words.
+    llm_description: Forbidden words, comma separated.
+    form: form
+  - name: whitelist
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Whitelist (comma separated)
+      ru_RU: Белый список (через запятую)
+      zh_Hans: Whitelist (comma separated)
+    human_description:
+      en_US: Comma-separated list of explicitly allowed words / phrases.
+      ru_RU: Список разрешенных слов или фраз через запятую.
+      zh_Hans: Comma-separated list of allowed words.
+    llm_description: Allowed words, comma separated.
+    form: form
+  - name: fuzzy
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Enable fuzzy matching
+      ru_RU: Включить нечеткое совпадение
+      zh_Hans: Enable fuzzy matching
+    human_description:
+      en_US: When true, uses Levenshtein-based matching in addition to exact substring match.
+      ru_RU: Если true, дополнительно используется нечеткое совпадение по Левенштейну.
+      zh_Hans: When true, uses fuzzy matching in addition to exact substring match.
+    llm_description: Enable approximate matching.
+    form: form
+  - name: fuzzy_threshold
+    type: number
+    required: false
+    default: 0.85
+    min: 0
+    max: 1
+    label:
+      en_US: Fuzzy similarity threshold
+      ru_RU: Порог нечеткого совпадения
+      zh_Hans: Fuzzy similarity threshold
+    human_description:
+      en_US: Similarity threshold for fuzzy matches, range 0.0 - 1.0.
+      ru_RU: Порог схожести для нечеткого совпадения, диапазон 0.0 - 1.0.
+      zh_Hans: Similarity threshold for fuzzy matches, range 0.0 - 1.0.
+    llm_description: Minimum similarity required for a fuzzy match.
+    form: form
+extra:
+  python:
+    source: tools/blacklist_whitelist.py

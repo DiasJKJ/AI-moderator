@@ -1,0 +1,44 @@
+identity:
+  name: pii_ner
+  author: team
+  label:
+    en_US: PII NER
+    ru_RU: Поиск персональных данных
+    zh_Hans: PII NER
+description:
+  human:
+    en_US: Detects personally identifiable information (PERSON, ORG, LOC, PHONE, IIN) in text and returns a redacted version.
+    ru_RU: Находит персональные данные (ФИО, ORG, LOC, телефон, ИИН) и возвращает текст с маскированием.
+    zh_Hans: Detects personally identifiable information and returns a redacted version.
+  llm: Named entity recognition focused on PII. Returns the list of detected entities and a redacted variant of the input with each entity replaced by a placeholder like [PERSON].
+parameters:
+  - name: text
+    type: string
+    required: true
+    label:
+      en_US: Text
+      ru_RU: Текст
+      zh_Hans: Text
+    human_description:
+      en_US: The text to scan for PII entities.
+      ru_RU: Текст, в котором нужно найти персональные данные.
+      zh_Hans: The text to scan for PII entities.
+    llm_description: Raw text to scan. Pass user input verbatim.
+    form: llm
+  - name: redact
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Redact entities
+      ru_RU: Маскировать сущности
+      zh_Hans: Redact entities
+    human_description:
+      en_US: If true, returned `redacted_text` will have all detected entities replaced with placeholders.
+      ru_RU: Если true, в `redacted_text` все найденные сущности будут заменены на плейсхолдеры.
+      zh_Hans: If true, returned `redacted_text` will have entities replaced with placeholders.
+    llm_description: Whether to mask the detected entities in the returned text.
+    form: form
+extra:
+  python:
+    source: tools/pii_ner.py

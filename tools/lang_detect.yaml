@@ -1,0 +1,30 @@
+identity:
+  name: lang_detect
+  author: team
+  label:
+    en_US: Language Detection
+    ru_RU: Определение языка
+    zh_Hans: Language Detection
+description:
+  human:
+    en_US: Detect the language of an input text. Returns one of kk / ru / en / mixed with a confidence score.
+    ru_RU: Определяет язык входного текста. Возвращает kk / ru / en / mixed и уверенность.
+    zh_Hans: Detect the language of an input text. Returns one of kk / ru / en / mixed.
+  llm: Detects the dominant natural language of the supplied text. Supported labels are kk (Kazakh), ru (Russian), en (English) and mixed. Call before any downstream moderation step that depends on language.
+parameters:
+  - name: text
+    type: string
+    required: true
+    label:
+      en_US: Text
+      ru_RU: Текст
+      zh_Hans: Text
+    human_description:
+      en_US: The raw text whose language should be identified.
+      ru_RU: Текст, для которого нужно определить язык.
+      zh_Hans: The raw text whose language should be identified.
+    llm_description: The raw text to classify. Pass the original user message or model output verbatim.
+    form: llm
+extra:
+  python:
+    source: tools/lang_detect.py

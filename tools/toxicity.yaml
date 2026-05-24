@@ -1,0 +1,46 @@
+identity:
+  name: toxicity
+  author: team
+  label:
+    en_US: Toxicity Classifier
+    ru_RU: Классификатор токсичности
+    zh_Hans: Toxicity Classifier
+description:
+  human:
+    en_US: Classifies the toxicity of an input text. Returns a binary flag, a numeric score and a categorical label.
+    ru_RU: Классифицирует токсичность текста. Возвращает флаг, оценку и категориальную метку.
+    zh_Hans: Classifies the toxicity of an input text. Returns flag, score and label.
+  llm: Toxicity classification. Use to decide whether a user message or LLM output should be blocked, flagged or passed through.
+parameters:
+  - name: text
+    type: string
+    required: true
+    label:
+      en_US: Text
+      ru_RU: Текст
+      zh_Hans: Text
+    human_description:
+      en_US: The text to score for toxicity.
+      ru_RU: Текст, для которого оценивается токсичность.
+      zh_Hans: The text to score for toxicity.
+    llm_description: Raw text to classify. Pass user input or model output verbatim.
+    form: llm
+  - name: threshold
+    type: number
+    required: false
+    default: 0.5
+    min: 0
+    max: 1
+    label:
+      en_US: Toxicity threshold
+      ru_RU: Порог токсичности
+      zh_Hans: Toxicity threshold
+    human_description:
+      en_US: Scores at or above this value mark the text as toxic. Range 0.0 - 1.0.
+      ru_RU: Значение, начиная с которого текст считается токсичным. Диапазон 0.0 - 1.0.
+      zh_Hans: Scores at or above this value mark the text as toxic. Range 0.0 - 1.0.
+    llm_description: Decision threshold for the `is_toxic` flag.
+    form: form
+extra:
+  python:
+    source: tools/toxicity.py

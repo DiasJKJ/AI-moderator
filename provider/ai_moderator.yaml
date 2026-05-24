@@ -1,0 +1,25 @@
+identity:
+  author: team
+  name: ai_moderator
+  label:
+    en_US: AI Moderator
+    ru_RU: ИИ Модератор
+    zh_Hans: AI Moderator
+  description:
+    en_US: Modular moderation toolkit (language detection, PII NER, toxicity, blacklist/whitelist).
+    ru_RU: Модульный набор инструментов модерации (определение языка, PII, токсичность, списки слов).
+    zh_Hans: Modular moderation toolkit (language detection, PII NER, toxicity, blacklist/whitelist).
+  icon: icon.svg
+  tags:
+    - utilities
+    - productivity
+credentials_for_provider: {}
+tools:
+  - tools/moderate.yaml
+  - tools/lang_detect.yaml
+  - tools/pii_ner.yaml
+  - tools/toxicity.yaml
+  - tools/blacklist_whitelist.yaml
+extra:
+  python:
+    source: provider/ai_moderator.py

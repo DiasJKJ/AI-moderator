@@ -1,0 +1,184 @@
+identity:
+  name: moderate
+  author: team
+  label:
+    en_US: Moderate (all-in-one)
+    ru_RU: Модерация (всё в одном)
+    zh_Hans: Moderate (all-in-one)
+description:
+  human:
+    en_US: One-call moderation pipeline. Toggle language detection, PII redaction, toxicity classification and blacklist/whitelist filtering independently. Returns one combined JSON.
+    ru_RU: Единый вызов модерации. Можно включать/выключать определение языка, маскирование PII, классификацию токсичности и фильтр по словам. Возвращает один объединённый JSON.
+    zh_Hans: One-call moderation pipeline with togglable sub-checks.
+  llm: Runs the enabled moderation sub-checks (language detection, PII NER, toxicity, blacklist/whitelist) in one go. Use this when a Workflow node should apply the whole moderation policy at once. Returns per-check results plus a top-level `blocked` flag and human-readable `reasons`.
+parameters:
+  - name: text
+    type: string
+    required: true
+    label:
+      en_US: Text
+      ru_RU: Текст
+      zh_Hans: Text
+    human_description:
+      en_US: The text to moderate.
+      ru_RU: Текст для модерации.
+      zh_Hans: The text to moderate.
+    llm_description: Raw text to moderate. Pass user input or model output verbatim.
+    form: llm
+
+  - name: enable_lang_detect
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Enable language detection
+      ru_RU: Включить определение языка
+      zh_Hans: Enable language detection
+    human_description:
+      en_US: Run lang_detect on the input.
+      ru_RU: Запускать lang_detect.
+      zh_Hans: Run lang_detect.
+    llm_description: Toggle for the language-detection sub-check.
+    form: form
+
+  - name: enable_pii_ner
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Enable PII detection
+      ru_RU: Включить поиск PII
+      zh_Hans: Enable PII detection
+    human_description:
+      en_US: Run pii_ner on the input.
+      ru_RU: Запускать pii_ner.
+      zh_Hans: Run pii_ner.
+    llm_description: Toggle for the PII NER sub-check.
+    form: form
+
+  - name: enable_toxicity
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Enable toxicity classifier
+      ru_RU: Включить классификатор токсичности
+      zh_Hans: Enable toxicity classifier
+    human_description:
+      en_US: Run toxicity on the input.
+      ru_RU: Запускать toxicity.
+      zh_Hans: Run toxicity.
+    llm_description: Toggle for the toxicity sub-check.
+    form: form
+
+  - name: enable_blacklist
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Enable blacklist/whitelist filter
+      ru_RU: Включить фильтр черных/белых списков
+      zh_Hans: Enable blacklist/whitelist filter
+    human_description:
+      en_US: Run blacklist_whitelist on the input. Off by default - requires word lists below.
+      ru_RU: Запускать blacklist_whitelist. По умолчанию выключено - нужно заполнить списки ниже.
+      zh_Hans: Run blacklist_whitelist. Off by default.
+    llm_description: Toggle for the blacklist/whitelist sub-check.
+    form: form
+
+  - name: redact_pii
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Redact PII in output text
+      ru_RU: Маскировать PII в выводе
+      zh_Hans: Redact PII in output text
+    human_description:
+      en_US: When PII is enabled, replace detected entities with placeholders like [PERSON] in `redacted_text`.
+      ru_RU: Если включён PII - заменять найденные сущности на плейсхолдеры в `redacted_text`.
+      zh_Hans: When PII is enabled, replace detected entities with placeholders.
+    llm_description: Whether the PII sub-check should mask entities.
+    form: form
+
+  - name: toxicity_threshold
+    type: number
+    required: false
+    default: 0.5
+    min: 0
+    max: 1
+    label:
+      en_US: Toxicity threshold
+      ru_RU: Порог токсичности
+      zh_Hans: Toxicity threshold
+    human_description:
+      en_US: Score >= threshold marks text as toxic. Range 0.0 - 1.0.
+      ru_RU: Значение, начиная с которого текст считается токсичным.
+      zh_Hans: Score >= threshold marks text as toxic.
+    llm_description: Decision threshold for the toxicity sub-check.
+    form: form
+
+  - name: blacklist
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Blacklist (comma separated)
+      ru_RU: Черный список (через запятую)
+      zh_Hans: Blacklist (comma separated)
+    human_description:
+      en_US: Comma-separated forbidden words. Only used when the blacklist/whitelist filter is enabled.
+      ru_RU: Запрещённые слова через запятую. Используется только если включён фильтр.
+      zh_Hans: Comma-separated forbidden words.
+    llm_description: Forbidden words, comma separated.
+    form: form
+
+  - name: whitelist
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Whitelist (comma separated)
+      ru_RU: Белый список (через запятую)
+      zh_Hans: Whitelist (comma separated)
+    human_description:
+      en_US: Comma-separated allowed words. Only used when the blacklist/whitelist filter is enabled.
+      ru_RU: Разрешённые слова через запятую. Используется только если включён фильтр.
+      zh_Hans: Comma-separated allowed words.
+    llm_description: Allowed words, comma separated.
+    form: form
+
+  - name: fuzzy
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Enable fuzzy matching
+      ru_RU: Нечеткое совпадение
+      zh_Hans: Enable fuzzy matching
+    human_description:
+      en_US: Use Levenshtein-based fuzzy matching alongside exact match.
+      ru_RU: Включить нечёткое совпадение по Левенштейну.
+      zh_Hans: Use fuzzy matching alongside exact match.
+    llm_description: Enable approximate matching for the blacklist/whitelist sub-check.
+    form: form
+
+  - name: fuzzy_threshold
+    type: number
+    required: false
+    default: 0.85
+    min: 0
+    max: 1
+    label:
+      en_US: Fuzzy similarity threshold
+      ru_RU: Порог нечеткого совпадения
+      zh_Hans: Fuzzy similarity threshold
+    human_description:
+      en_US: Similarity threshold for fuzzy matches, range 0.0 - 1.0.
+      ru_RU: Порог схожести, 0.0 - 1.0.
+      zh_Hans: Similarity threshold for fuzzy matches.
+    llm_description: Minimum similarity required for a fuzzy match.
+    form: form
+extra:
+  python:
+    source: tools/moderate.py

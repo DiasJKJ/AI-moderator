@@ -1,0 +1,38 @@
+version: 0.0.4
+type: plugin
+author: team
+name: ai_moderator
+label:
+  en_US: AI Moderator
+  ru_RU: ИИ Модератор
+  zh_Hans: ИИ Модератор
+description:
+  en_US: Modular moderation toolkit for Dify Workflow / Agent applications - language detection, PII NER, toxicity classification and blacklist/whitelist filtering.
+  ru_RU: Модульный набор инструментов модерации для Dify Workflow / Agent - определение языка, PII, токсичности, фильтрация по словам.
+  zh_Hans: Модульный набор инструментов модерации для Dify Workflow / Agent - определение языка, PII, токсичности, фильтрация по словам.
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+    storage:
+      enabled: true
+      size: 1048576
+plugins:
+  tools:
+    - provider/ai_moderator.yaml
+meta:
+  version: 0.0.4
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+created_at: 2026-05-21T00:00:00Z
+privacy: PRIVATE
+tags:
+  - utilities
+  - productivity
